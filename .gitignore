@@ -24,3 +24,5 @@ frontend/out/
 
 # Local data
 functions/data/
+.vercel
+.env*
