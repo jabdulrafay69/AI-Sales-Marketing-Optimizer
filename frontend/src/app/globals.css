@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #000000; /* Pure black background */
+    color: #f3f4f6;
+  }
+
+  /* Optional subtle red ambient glow at the top of the page */
+  body {
+    background-image: radial-gradient(
+      circle at 50% 0%,
+      rgba(220, 38, 38, 0.12),
+      transparent 60%
+    );
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-red-900/30 bg-black/80 backdrop-blur-md shadow-xl shadow-red-950/20;
+  }
+
+  .label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wider text-red-300/70;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-red-900/40 bg-neutral-950 px-4 py-2.5 text-sm text-white outline-none transition
+      placeholder:text-neutral-600
+      focus:border-red-500 focus:ring-2 focus:ring-red-500/30;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition
+      hover:bg-red-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}

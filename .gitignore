@@ -1,0 +1,26 @@
+# Large binaries
+*.exe
+firebase-tools-instant-win.exe
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+functions/venv/
+
+# Secrets
+serviceAccountKey.json
+functions/serviceAccountKey.json
+.env
+functions/.env
+.env.local
+
+# Node / Next
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Local data
+functions/data/
