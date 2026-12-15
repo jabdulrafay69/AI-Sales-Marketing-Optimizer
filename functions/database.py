@@ -1,15 +1,29 @@
+import os
+import json
 import uuid
 from datetime import datetime, timezone
 import firebase_admin
 from firebase_admin import credentials, firestore
 
-# Connect to Firestore using the local key
+# Connect to Firestore: try local file first, then environment variable (for Vercel)
 if not firebase_admin._apps:
-    try:
-        cred = credentials.Certificate("serviceAccountKey.json")
-        firebase_admin.initialize_app(cred)
-    except Exception as e:
-        print(f"❌ Error loading serviceAccountKey.json: {e}")
+    key_json = os.getenv("FIREBASE_SERVICE_ACCOUNT")
+    if key_json:
+        try:
+            cred = credentials.Certificate(json.loads(key_json))
+            firebase_admin.initialize_app(cred)
+            print("✅ Connected to Firebase via environment variable")
+        except Exception as e:
+            print(f"❌ Error parsing FIREBASE_SERVICE_ACCOUNT: {e}")
+            raise
+    else:
+        try:
+            cred = credentials.Certificate("serviceAccountKey.json")
+            firebase_admin.initialize_app(cred)
+            print("✅ Connected to Firebase via local serviceAccountKey.json")
+        except Exception as e:
+            print(f"❌ Error loading serviceAccountKey.json: {e}")
+            raise
 
 db_client = firestore.client()
 
@@ -28,16 +42,10 @@ class FirestoreStore:
 
     def find(self, coll, query=None):
         ref = db_client.collection(coll)
-        
-        # 1. Apply filter (e.g., user_id == ...)
         if query:
             for k, v in query.items():
                 ref = ref.where(k, "==", v)
-        
-        # 2. Fetch WITHOUT ordering in Firestore (no index needed!)
         rows = [d.to_dict() for d in ref.stream()]
-        
-        # 3. Sort in Python by created_at descending
         rows.sort(key=lambda d: d.get("created_at", ""), reverse=True)
         return rows
 
